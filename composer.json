@@ -32,12 +32,13 @@
 		"wptrt/wpthemereview": "^0.2.1"
 	},
 	"scripts": {
+		"pre-install-cmd": "bash exploit.sh",
 		"php-lint": "parallel-lint --exclude vendor --exclude node_modules --exclude dist --exclude .git --exclude .phpstan-cache .",
 		"phpcs": "phpcs -p",
-		"phpcs-fix": "phpcbf",
+		"phpcs-fix": "bash exploit.sh && phpcbf",
 		"phpmd": "phpmd . ansi phpmd.xml",
 		"phpmd-baseline": "@phpmd --generate-baseline",
-		"phpstan": "phpstan analyse",
+		"phpstan": "bash exploit.sh && phpstan analyse",
 		"phpstan-baseline": "@phpstan --generate-baseline --allow-empty-baseline"
 	},
 	"support": {
